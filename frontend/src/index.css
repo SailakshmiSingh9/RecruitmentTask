@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-nude-50 font-sans text-charcoal-800 antialiased;
+  }
+}
+
+/* Component-level design tokens and reusable styles */
+@layer components {
+  .app-body {
+    @apply bg-nude-50 font-sans text-charcoal-800;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-nude-200 p-6 transition-all duration-200 hover:shadow-md;
+  }
+
+  .shadow-soft {
+    box-shadow: 0 8px 30px rgba(45,35,30,0.08);
+  }
+
+  .btn-primary {
+    @apply bg-accent-sage text-white px-4 py-2 rounded-lg font-medium
+           transition-all duration-200 hover:bg-accent-sage/90 hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-nude-300 text-charcoal-800 px-4 py-2 rounded-lg font-medium border border-nude-400
+           transition-all duration-200 hover:bg-nude-400;
+  }
+
+  .btn-danger {
+    @apply text-error-soft border border-error-soft px-4 py-2 rounded-lg font-medium
+           transition-all duration-200 hover:bg-error-soft/10;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-pending {
+    @apply bg-status-warning/20 text-charcoal-700 border border-status-warning;
+  }
+
+  .badge-shortlisted {
+    @apply bg-status-info/20 text-charcoal-700 border border-status-info;
+  }
+
+  .badge-hired {
+    @apply bg-status-success/20 text-charcoal-700 border border-status-success;
+  }
+
+  .badge-rejected {
+    @apply bg-status-error/20 text-charcoal-700 border border-status-error;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Explicit utilities so tools that statically analyze @apply see these classes */
+  .bg-nude-50 {
+    background-color: theme('colors.nude.50');
+  }
+  
+  .text-charcoal-800 {
+    color: theme('colors.charcoal.800');
+  }
+  
+  .text-charcoal-700 {
+    color: theme('colors.charcoal.700');
+  }
+}
+
+/* Custom animations */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+  animation: shake 0.5s;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #4f46e5, #7c3aed);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #4338ca, #6d28d9);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(to right, #4f46e5, #7c3aed, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+body {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Use the class on root container instead of @apply directly on body */
+#root, .root {
+  min-height: 100vh;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
